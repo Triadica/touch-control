@@ -23,6 +23,14 @@
         :code $ quote $ ns touch-control.app.config
     'touch-control.app.main $ %{} 'FileEntry
       :defs $ {}
+        'HudHost $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ deftrait HudHost
+            .success! $ Fn HudHost $ -> Unit
+            .error! $ Fn HudHost $ -> Unit
+          :examples $ []
+          :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
+            :names $ {} (:error! |error) (:success! |success)
+          :schema $ quote Trait
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             println "|Running mode:" $ if config/dev? |dev |release
@@ -37,13 +45,15 @@
           :schema $ quote browser/DomElementHost
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (js-nullish? build-errors)
-              do
-                replace-control-loop! 300 $ fn (elapsed states delta) (show-data! elapsed states delta)
-                render-control!
-                hud! |ok~ |Ok
-              hud! |error build-errors
-            , &unit
+            let
+                hud $ js-cast hud-module HudHost
+              if (js-nullish? build-errors)
+                do
+                  replace-control-loop! 300 $ fn (elapsed states delta) (show-data! elapsed states delta)
+                  render-control!
+                  hud .success!
+                hud .error!
+              , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'show-data! $ %{} 'CodeEntry (:doc |)
@@ -60,9 +70,9 @@
           :require (touch-control.app.config :as config)
             touch-control.core :refer $ render-control! start-control-loop! clear-control-loop! replace-control-loop!
             |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
             js-ffi.browser :as browser
             js-ffi.shared :as shared
+            |../hud.mjs :default hud-module
     'touch-control.core $ %{} 'FileEntry
       :defs $ {}
         '%element $ %{} 'CodeEntry (:doc |)

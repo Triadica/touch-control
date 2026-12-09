@@ -6,6 +6,10 @@ Touch Control
 
 Demo http://r.tiye.me/Quatrefoil-GL/touch-control/ .
 
+### 使用者影响
+
+迁移候选使用 Calcit 和 `@calcit/procs` **0.62.0-alpha.4**；请配对安装后重新生成 JS。JS-FFI 使用正式 tag `0.2.42`，该 tag 自身仍声明 alpha.3；本项目验证了实际使用的入口。控制接口和键盘行为保持不变。开发热更新继续通过 bottom-tip 显示成功或编译错误；函数导入的类型适配及上游问题见 [Calcit #3311](https://github.com/calcit-lang/calcit/issues/3311)。
+
 ### Usages
 
 Run these commands in a browser entry:
