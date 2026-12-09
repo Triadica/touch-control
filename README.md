@@ -57,7 +57,7 @@ https://github.com/calcit-lang/respo-calcit-workflow
 
 ### Compatibility and validation
 
-候选 **0.0.55** 使用正式 Calcit / `@calcit/procs` 0.61.0 和 JS FFI 0.2.37。升级后重新安装依赖并生成 JS；已发布的 0.0.54 配对 Calcit 0.60.1，0.0.53 配对 Calcit 0.58.2，0.0.52 配对 Calcit 0.57.0，0.0.51 配对 Calcit 0.53.0，0.0.48 配对 Calcit 0.49.0，0.0.47 配对 Calcit 0.46.0 和 JS FFI 0.2.26。公开控制接口和键盘行为不变。
+已发布的 **0.0.55** 配对正式 Calcit / `@calcit/procs` 0.61.0 和 JS FFI 0.2.37；本次迁移候选的配对版本见上方“使用者影响”。已发布的 0.0.54 配对 Calcit 0.60.1，0.0.53 配对 Calcit 0.58.2，0.0.52 配对 Calcit 0.57.0，0.0.51 配对 Calcit 0.53.0，0.0.48 配对 Calcit 0.49.0，0.0.47 配对 Calcit 0.46.0 和 JS FFI 0.2.26。公开控制接口和键盘行为不变。
 
 候选 **0.0.43** 使用正式 Calcit / `@calcit/procs` 0.44.0 和 JS FFI 0.2.19。使用 Calcit 0.37.0 的项目可继续使用 Touch Control 0.0.39。升级工具链后重新生成 JS。
 
