@@ -168,11 +168,11 @@
           :examples $ []
           :schema $ quote $ Fn (-> browser/DomElementHost) (:features :js-ffi)
         'div $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn div (props events & children) (%element :props props :events events :children children)
+          :code $ quote $ defn div (props events children) (%element :props props :events events :children children)
           :examples $ []
           :schema $ quote $ Fn (Map Tag String)
             Map Tag $ Fn browser/PointerEventHost $ -> Unit
-            & touch-control.core/%element
+            List touch-control.core/%element
             -> touch-control.core/%element
         'document-body $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn document-body ()
@@ -257,34 +257,43 @@
                 panel $ div
                   {} $ :className |touch-control
                   {}
-                  div
-                    {} $ :className |left-group
-                    {}
+                  []
                     div
-                      {} $ :className "|left-hand hand-button"
-                      , left-events $ div
-                        {} $ :className |hand-center
-                        {}
+                      {} $ :className |left-group
+                      {}
+                      []
+                        div
+                          {} $ :className "|left-hand hand-button"
+                          , left-events $ [] $ div
+                            {} $ :className |hand-center
+                            {}
+                            []
+                        div
+                          {} $ :className "|left-a circle-button"
+                          connect-state :left-a?
+                          []
+                        div
+                          {} $ :className "|left-b circle-button"
+                          connect-state :left-b?
+                          []
                     div
-                      {} $ :className "|left-a circle-button"
-                      connect-state :left-a?
-                    div
-                      {} $ :className "|left-b circle-button"
-                      connect-state :left-b?
-                  div
-                    {} $ :className |right-group
-                    {}
-                    div
-                      {} $ :className "|right-hand hand-button"
-                      , right-events $ div
-                        {} $ :className |hand-center
-                        {}
-                    div
-                      {} $ :className "|right-a circle-button"
-                      connect-state :right-a?
-                    div
-                      {} $ :className "|right-b circle-button"
-                      connect-state :right-b?
+                      {} $ :className |right-group
+                      {}
+                      []
+                        div
+                          {} $ :className "|right-hand hand-button"
+                          , right-events $ [] $ div
+                            {} $ :className |hand-center
+                            {}
+                            []
+                        div
+                          {} $ :className "|right-a circle-button"
+                          connect-state :right-a?
+                          []
+                        div
+                          {} $ :className "|right-b circle-button"
+                          connect-state :right-b?
+                          []
                 dom $ render-dom! panel $ document-body
               reset! *container dom
               , &unit
