@@ -152,11 +152,11 @@
           :code $ quote $ defn connect-state (field)
             {}
               :pointerdown $ fn (event)
-                hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                fn-type $ Fn browser/PointerEventHost $ -> Unit
                 ; js/console.log |down event
                 set-button-state! field true
               :pointerup $ fn (event)
-                hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                fn-type $ Fn browser/PointerEventHost $ -> Unit
                 ; js/console.log |up event
                 set-button-state! field false
           :examples $ []
@@ -182,13 +182,13 @@
         'install-shift-listeners! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn install-shift-listeners! ()
             browser/add-event-listener! |keydown $ fn (event)
-              hint-fn $ Fn browser/EventHost (-> Unit) (:features :state :js-ffi)
+              fn-type $ Fn browser/EventHost (-> Unit) (:features :state :js-ffi)
               if
                 and (keyboard-shift? event) (not @*shift-listener)
                 reset! *shift-listener true
               , &unit
             browser/add-event-listener! |keyup $ fn (event)
-              hint-fn $ Fn browser/EventHost (-> Unit) (:features :state :js-ffi)
+              fn-type $ Fn browser/EventHost (-> Unit) (:features :state :js-ffi)
               if
                 and
                   not $ keyboard-shift? event
@@ -209,12 +209,12 @@
           :code $ quote $ def left-events
             let
                 on-leave $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   swap! *control-states assoc :left-move zero
                   swap! *prev-control-states assoc :left-move zero
                   , &unit
                 on-enter $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   reset! *left-origin $ assert-type
                     [] (pointer-x event) (pointer-y event)
                     Tuple Number Number
@@ -223,7 +223,7 @@
                   , &unit
               {} (:pointerdown on-enter) (:pointerenter on-enter) (:pointerleave on-leave) (:pointerup on-leave)
                 :pointermove $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   let[] (origin-x origin-y) @*left-origin $ let
                       move $ assert-type
                         []
@@ -319,7 +319,7 @@
                       , .unwrap
                   browser/element-add-event-listener! div (to-string k)
                     fn (event)
-                      hint-fn $ Fn browser/EventHost $ -> Unit
+                      fn-type $ Fn browser/EventHost $ -> Unit
                       handler $ browser/pointer-event-host event
               &doseq (child children) (render-dom! child div)
               browser/append-child! parent div
@@ -337,7 +337,7 @@
           :code $ quote $ def right-events
             let
                 on-enter $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   reset! *right-origin $ assert-type
                     [] (pointer-x event) (pointer-y event)
                     Tuple Number Number
@@ -345,13 +345,13 @@
                   swap! *prev-control-states assoc :right-move zero
                   , &unit
                 on-leave $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   swap! *control-states assoc :right-move zero
                   swap! *prev-control-states assoc :right-move zero
                   , &unit
               {} (:pointerdown on-enter) (:pointerup on-leave) (:pointerenter on-enter) (:pointerleave on-leave)
                 :pointermove $ fn (event)
-                  hint-fn $ Fn browser/PointerEventHost $ -> Unit
+                  fn-type $ Fn browser/PointerEventHost $ -> Unit
                   let[] (origin-x origin-y) @*right-origin $ let
                       move $ assert-type
                         []
