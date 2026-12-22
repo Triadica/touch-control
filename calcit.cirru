@@ -3,47 +3,40 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |touch-control
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'touch-control.app.main/main!) (:mode :js) (:reload-fn 'touch-control.app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'touch-control.app.main/main!) (:mode :js) (:reload-fn 'touch-control.app.main/reload!) (:target :browser)
       :modules $ [] |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'touch-control.app.config $ %{} 'FileEntry
       :defs $ {}
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev? true
-          :examples $ []
           :schema $ quote Bool
-        'site $ %{} 'CodeEntry (:doc |)
+        'site $ %{} 'CodeEntry
           :code $ quote $ def site
             {} (:dev-ui |http://localhost:8100/main-fonts.css) (:release-ui |http://cdn.tiye.me/favored-fonts/main-fonts.css) (:cdn-url |http://cdn.tiye.me/calcit-workflow/) (:title |Calcit) (:icon |http://cdn.tiye.me/logo/mvc-works.png) (:storage-key |workflow)
-          :examples $ []
           :schema $ quote $ Map Tag String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns touch-control.app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns touch-control.app.config
     'touch-control.app.main $ %{} 'FileEntry
       :defs $ {}
-        'HudHost $ %{} 'CodeEntry (:doc |)
+        'HudHost $ %{} 'CodeEntry
           :code $ quote $ deftrait HudHost
             .success! $ Fn HudHost $ -> Unit
             .error! $ Fn HudHost $ -> Unit
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:error! |error) (:success! |success)
           :schema $ quote Trait
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             println "|Running mode:" $ if config/dev? |dev |release
             render-control!
             start-control-loop! 300 $ fn (elapsed states delta) (show-data! elapsed states delta)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'mount-target $ %{} 'CodeEntry (:doc |)
+        'mount-target $ %{} 'CodeEntry
           :code $ quote $ def mount-target
             (browser/query-selector |.app) .unwrap
-          :examples $ []
           :schema $ quote browser/DomElementHost
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             let
                 hud $ js-cast hud-module HudHost
@@ -54,38 +47,33 @@
                   hud .success!
                 hud .error!
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'show-data! $ %{} 'CodeEntry (:doc |)
+        'show-data! $ %{} 'CodeEntry
           :code $ quote $ defn show-data! (elapsed states delta)
             println |showing elapsed (:left-move states) (:right-move states) (:left-a? states) (:right-a? states)
             browser/element-set-text-content!
                 browser/query-selector |pre
                 , .unwrap
               format-cirru-edn $ {} (:states states) (:delta delta)
-          :examples $ []
           :schema $ quote $ Fn Number touch-control.core/ControlState touch-control.core/ControlDelta (-> Unit) (:features :io :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns touch-control.app.main
-          :require (touch-control.app.config :as config)
-            touch-control.core :refer $ render-control! start-control-loop! clear-control-loop! replace-control-loop!
-            |./calcit.build-errors :default build-errors
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
-            |../hud.mjs :default hud-module
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns touch-control.app.main $ :require (touch-control.app.config :as config)
+          touch-control.core :refer $ render-control! start-control-loop! clear-control-loop! replace-control-loop!
+          |./calcit.build-errors :default build-errors
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
+          |../hud.mjs :default hud-module
     'touch-control.core $ %{} 'FileEntry
       :defs $ {}
-        '%element $ %{} 'CodeEntry (:doc |)
+        '%element $ %{} 'CodeEntry
           :code $ quote $ defstruct %element
             :props $ Map Tag String
             :events $ Map Tag $ Fn js-ffi.browser/PointerEventHost (-> Unit) (:features :js-ffi)
             :children $ List touch-control.core/%element
-          :examples $ []
           :schema $ quote StructDef
-        '&c- $ %{} 'CodeEntry (:doc |)
+        '&c- $ %{} 'CodeEntry
           :code $ quote $ defn &c- (a b)
             let[] (x1 y1) a $ let[] (x2 y2) b $ [] (- x1 x2) (- y1 y2)
-          :examples $ []
           :schema $ quote $ Fn (List Number) (List Number)
             -> $ Tuple Number Number
           :tests $ [] $ %{} 'TestEntry (:name |subtracts-coordinates)
@@ -93,62 +81,50 @@
               = ([] 2 3)
                 &c- ([] 5 7) ([] 3 4)
             :tags $ #{} :unit
-        '*container $ %{} 'CodeEntry (:doc |)
+        '*container $ %{} 'CodeEntry
           :code $ quote $ defref *container (create-container-placeholder)
-          :examples $ []
           :schema $ quote $ Ref browser/DomElementHost
-        '*control-states $ %{} 'CodeEntry (:doc |)
+        '*control-states $ %{} 'CodeEntry
           :code $ quote $ defref *control-states
             ControlState :left-a? false :left-b? false :right-a? false :right-b? false :shift? false :left-move zero :left-prev zero :right-move zero :right-prev zero
-          :examples $ []
           :schema $ quote $ Ref ControlState
-        '*last-tick $ %{} 'CodeEntry (:doc |)
+        '*last-tick $ %{} 'CodeEntry
           :code $ quote $ defref *last-tick (performance-now)
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*left-origin $ %{} 'CodeEntry (:doc |)
+        '*left-origin $ %{} 'CodeEntry
           :code $ quote $ defref *left-origin ([] 0 0)
-          :examples $ []
           :schema $ quote $ Ref (Tuple Number Number)
-        '*prev-control-states $ %{} 'CodeEntry (:doc |)
+        '*prev-control-states $ %{} 'CodeEntry
           :code $ quote $ defref *prev-control-states (ControlDelta :left-move zero :right-move zero)
-          :examples $ []
           :schema $ quote $ Ref ControlDelta
-        '*raq-loop $ %{} 'CodeEntry (:doc |)
+        '*raq-loop $ %{} 'CodeEntry
           :code $ quote $ defref *raq-loop 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        '*right-origin $ %{} 'CodeEntry (:doc |)
+        '*right-origin $ %{} 'CodeEntry
           :code $ quote $ defref *right-origin zero
-          :examples $ []
           :schema $ quote $ Ref (Tuple Number Number)
-        '*shift-listener $ %{} 'CodeEntry (:doc |)
+        '*shift-listener $ %{} 'CodeEntry
           :code $ quote $ defref *shift-listener (install-shift-listeners!)
-          :examples $ []
           :schema $ quote $ Ref Bool
-        '*timeout-loop $ %{} 'CodeEntry (:doc |)
+        '*timeout-loop $ %{} 'CodeEntry
           :code $ quote $ defref *timeout-loop 0
-          :examples $ []
           :schema $ quote $ Ref Number
-        'ControlDelta $ %{} 'CodeEntry (:doc |)
+        'ControlDelta $ %{} 'CodeEntry
           :code $ quote $ defstruct ControlDelta
             :left-move $ Tuple Number Number
             :right-move $ Tuple Number Number
-          :examples $ []
           :schema $ quote StructDef
-        'ControlState $ %{} 'CodeEntry (:doc |)
+        'ControlState $ %{} 'CodeEntry
           :code $ quote $ defstruct ControlState (:left-a? Bool) (:left-b? Bool) (:right-a? Bool) (:right-b? Bool) (:shift? Bool)
             :left-move $ Tuple Number Number
             :left-prev $ Tuple Number Number
             :right-move $ Tuple Number Number
             :right-prev $ Tuple Number Number
-          :examples $ []
           :schema $ quote StructDef
-        'clear-control-loop! $ %{} 'CodeEntry (:doc |)
+        'clear-control-loop! $ %{} 'CodeEntry
           :code $ quote $ defn clear-control-loop! () (browser/clear-timeout! @*timeout-loop) (browser/cancel-animation-frame! @*raq-loop) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'connect-state $ %{} 'CodeEntry (:doc |)
+        'connect-state $ %{} 'CodeEntry
           :code $ quote $ defn connect-state (field)
             {}
               :pointerdown $ fn (event)
@@ -159,27 +135,23 @@
                 fn-type $ Fn browser/PointerEventHost $ -> Unit
                 ; js/console.log |up event
                 set-button-state! field false
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ Map Tag $ Fn browser/PointerEventHost (-> Unit)
             :features :state
-        'create-container-placeholder $ %{} 'CodeEntry (:doc |)
+        'create-container-placeholder $ %{} 'CodeEntry
           :code $ quote $ defn create-container-placeholder () (browser/create-element |div)
-          :examples $ []
           :schema $ quote $ Fn (-> browser/DomElementHost) (:features :js-ffi)
-        'div $ %{} 'CodeEntry (:doc |)
+        'div $ %{} 'CodeEntry
           :code $ quote $ defn div (props events children) (%element :props props :events events :children children)
-          :examples $ []
           :schema $ quote $ Fn (Map Tag String)
             Map Tag $ Fn browser/PointerEventHost $ -> Unit
             List touch-control.core/%element
             -> touch-control.core/%element
-        'document-body $ %{} 'CodeEntry (:doc |)
+        'document-body $ %{} 'CodeEntry
           :code $ quote $ defn document-body ()
             (browser/document-body) .unwrap
-          :examples $ []
           :schema $ quote $ Fn (-> browser/DomElementHost) (:features :js-ffi)
-        'install-shift-listeners! $ %{} 'CodeEntry (:doc |)
+        'install-shift-listeners! $ %{} 'CodeEntry
           :code $ quote $ defn install-shift-listeners! ()
             browser/add-event-listener! |keydown $ fn (event)
               fn-type $ Fn browser/EventHost (-> Unit) (:features :state :js-ffi)
@@ -196,16 +168,14 @@
                 reset! *shift-listener false
               , &unit
             , false
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi :state)
-        'keyboard-shift? $ %{} 'CodeEntry (:doc |)
+        'keyboard-shift? $ %{} 'CodeEntry
           :code $ quote $ defn keyboard-shift? (event)
             let
                 host $ browser/keyboard-event-host event
               host :shift-key?
-          :examples $ []
           :schema $ quote $ Fn browser/EventHost (-> Bool) (:features :js-ffi)
-        'left-events $ %{} 'CodeEntry (:doc |)
+        'left-events $ %{} 'CodeEntry
           :code $ quote $ def left-events
             let
                 on-leave $ fn (event)
@@ -232,26 +202,21 @@
                         Tuple Number Number
                     swap! *control-states assoc :left-move move
                   , &unit
-          :examples $ []
           :schema $ quote $ Map Tag
             Fn browser/PointerEventHost $ -> Unit
-        'performance-now $ %{} 'CodeEntry (:doc |)
+        'performance-now $ %{} 'CodeEntry
           :code $ quote $ defn performance-now () (shared/performance-now)
-          :examples $ []
           :schema $ quote $ Fn (-> Number) (:features :js-ffi)
-        'pointer-x $ %{} 'CodeEntry (:doc |)
+        'pointer-x $ %{} 'CodeEntry
           :code $ quote $ defn pointer-x (event) (event :layer-x)
-          :examples $ []
           :schema $ quote $ Fn browser/PointerEventHost (-> Number) (:features :js-ffi)
-        'pointer-y $ %{} 'CodeEntry (:doc |)
+        'pointer-y $ %{} 'CodeEntry
           :code $ quote $ defn pointer-y (event) (event :layer-y)
-          :examples $ []
           :schema $ quote $ Fn browser/PointerEventHost (-> Number) (:features :js-ffi)
-        'remove-container! $ %{} 'CodeEntry (:doc |)
+        'remove-container! $ %{} 'CodeEntry
           :code $ quote $ defn remove-container! (value) (browser/element-remove! value)
-          :examples $ []
           :schema $ quote $ Fn browser/DomElementHost (-> Unit) (:features :js-ffi)
-        'render-control! $ %{} 'CodeEntry (:doc |)
+        'render-control! $ %{} 'CodeEntry
           :code $ quote $ defn render-control! () (remove-container! @*container)
             let
                 panel $ div
@@ -297,9 +262,8 @@
                 dom $ render-dom! panel $ document-body
               reset! *container dom
               , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi :state)
-        'render-dom! $ %{} 'CodeEntry (:doc |)
+        'render-dom! $ %{} 'CodeEntry
           :code $ quote $ defn render-dom! (el parent)
             let
                 div $ browser/create-element |div
@@ -324,16 +288,14 @@
               &doseq (child children) (render-dom! child div)
               browser/append-child! parent div
               , div
-          :examples $ []
           :schema $ quote $ Fn touch-control.core/%element browser/DomElementHost (-> browser/DomElementHost) (:features :js-ffi)
-        'replace-control-loop! $ %{} 'CodeEntry (:doc |)
+        'replace-control-loop! $ %{} 'CodeEntry
           :code $ quote $ defn replace-control-loop! (duration f) (clear-control-loop!) (start-control-loop! duration f)
-          :examples $ []
           :schema $ quote $ Fn Number
             Fn Number ControlState ControlDelta (-> Unit) (:features :io :state)
             -> Unit
             :features :io :js-ffi :state
-        'right-events $ %{} 'CodeEntry (:doc |)
+        'right-events $ %{} 'CodeEntry
           :code $ quote $ def right-events
             let
                 on-enter $ fn (event)
@@ -361,10 +323,9 @@
                     ; js/console.log "|moving to" move
                     swap! *control-states assoc :right-move move
                   , &unit
-          :examples $ []
           :schema $ quote $ Map Tag
             Fn browser/PointerEventHost $ -> Unit
-        'set-button-state! $ %{} 'CodeEntry (:doc |)
+        'set-button-state! $ %{} 'CodeEntry
           :code $ quote $ defn set-button-state! (field value)
             cond
                 = field :left-a?
@@ -374,9 +335,8 @@
               (= field :right-b?) (swap! *control-states assoc :right-b? value)
               true $ raise $ str-spaced |unknown-control-field field
             , &unit
-          :examples $ []
           :schema $ quote $ Fn Tag Bool (-> Unit) (:features :state)
-        'start-control-loop! $ %{} 'CodeEntry (:doc |)
+        'start-control-loop! $ %{} 'CodeEntry
           :code $ quote $ defn start-control-loop! (duration f)
             let
                 now $ performance-now
@@ -398,12 +358,11 @@
                   , &unit
                 , duration
               , &unit
-          :examples $ []
           :schema $ quote $ Fn Number
             Fn Number ControlState ControlDelta (-> Unit) (:features :io :state)
             -> Unit
             :features :io :js-ffi :state
-        'try-fullscreen! $ %{} 'CodeEntry (:doc |)
+        'try-fullscreen! $ %{} 'CodeEntry
           :code $ quote $ defn try-fullscreen! ()
             if
               not= (browser/viewport-height) (browser/screen-height)
@@ -411,12 +370,9 @@
                 browser/document-element
                 , .unwrap
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :js-ffi)
-        'zero $ %{} 'CodeEntry (:doc |)
+        'zero $ %{} 'CodeEntry
           :code $ quote $ def zero ([] 0 0)
-          :examples $ []
           :schema $ quote $ Tuple Number Number
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns touch-control.core
-          :require (js-ffi.browser :as browser) (js-ffi.shared :as shared)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns touch-control.core $ :require (js-ffi.browser :as browser) (js-ffi.shared :as shared)
