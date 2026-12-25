@@ -6,9 +6,11 @@ Touch Control
 
 Demo http://r.tiye.me/Quatrefoil-GL/touch-control/ .
 
+Browse `calcit.cirru` online in <a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Triadica/touch-control" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>.
+
 ### 使用者影响
 
-当前源码配对 Calcit 和 `@calcit/procs` **0.75.0** 与 `calcit-lang/js-ffi` **0.2.52**；请配对安装后重新生成 JS。控制接口和键盘行为保持不变。开发热更新继续通过 bottom-tip 显示成功或编译错误。
+当前源码（0.0.68）配对 Calcit 和 `@calcit/procs` **0.79.0** 与 `calcit-lang/js-ffi` **0.2.55**；请配对安装后重新生成 JS。控制接口和键盘行为保持不变。开发热更新继续通过 bottom-tip 显示成功或编译错误。
 
 ### Usages
 
